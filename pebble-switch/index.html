@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>鵝卵石觸控開關</title>
+<meta name="description" content="以花蓮海岸撿拾的海廢紅磚、水泥塊與天然鵝卵石為按鈕，輕觸石面，亮起暖光回應。">
+<meta name="theme-color" content="#080605">
+<link rel="icon" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/touch.png">
+<link rel="canonical" href="https://aforesttw.github.io/pebble-switch/">
+<link rel="preload" href="font/serif-core.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:title" content="鵝卵石觸控開關">
+<meta property="og:description" content="輕觸石面，亮起暖光回應。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://aforesttw.github.io/pebble-switch/">
+<meta property="og:image" content="https://aforesttw.github.io/pebble-switch/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="wait" role="status" aria-label="載入中"><i></i></div>
+
+<header>
+  <a id="name" href="#touch">鵝卵石觸控開關</a>
+  <nav aria-label="章節"><i id="thread" aria-hidden="true"></i>
+    <a href="#touch">觸石</a><a href="#origin">來處</a><a href="#build">構造</a><a href="#wire">線路</a><a href="#light">光</a><a href="#spec">規格</a><a href="#rest">關燈</a>
+  </nav>
+</header>
+
+<main>
+<!-- 一、觸石 -->
+<section id="touch" style="--len:3.1">
+  <h1 class="t v" id="title">鵝卵石<br>觸控開關</h1>
+  <button id="stone" class="stone" aria-pressed="false" aria-label="輕觸石面，開燈"></button>
+  <p class="t" id="cue">輕觸石面</p>
+  <div id="node" aria-hidden="true"><b>意圖</b><b>行動</b><b>結果</b></div>
+  <p class="t say low" id="say"><span class="p">開關是生活中</span><br class="m"><span class="p">「意圖、行動與結果」</span><span class="p">之間的節點，</span><br><span class="p">每天被觸碰無數次，</span><span class="p">卻很少被注意。</span></p>
+  <i id="more" aria-hidden="true"></i>
+</section>
+
+<!-- 二、來處 -->
+<section id="origin" style="--len:5.6">
+  <h2 class="t v big" data-w=".015 .15">花蓮海岸</h2>
+  <p class="t v big" data-w=".175 .305">入海時，<br>是一塊紅磚。</p>
+  <p class="t v big" data-w=".36 .69">浪一遍一遍經過，<br>磨去稜角。</p>
+  <p class="t v big" data-w=".755 .885">上岸時，<br>成了一顆石頭。</p>
+  <p class="t say low dim" data-w=".80 .90">入海的工業廢棄物，<br>重新回到日常生活。</p>
+</section>
+
+<!-- 三、構造 -->
+<section id="build" style="--len:6.6">
+  <h2 class="t v big" data-w=".0 .13">讓石頭本身<br>成為介面。</h2>
+  <dl id="parts" aria-label="產品構成">
+    <div data-k="stone"><dt>石材按鈕</dt><dd>紅磚、水泥塊或鵝卵石，<br>每件獨一無二。</dd></div>
+    <div data-k="foil"><dt>銅箔電極</dt><dd>貼在石頭與柱體相接處，<br>感應手指。</dd></div>
+    <div data-k="column"><dt>半透明柱</dt><dd>依石頭厚度客製，<br>燈光由此透出。</dd></div>
+    <div data-k="filament"><dt>LED 燈絲</dt><dd>由微亮轉為全亮。</dd></div>
+    <div data-k="base"><dt>底座</dt><dd>12.4 × 7.4 × 1.2 cm，<br>依台灣插座蓋尺寸。</dd></div>
+    <div data-k="box"><dt>電路盒</dt><dd>觸控模組、繼電器<br>與電源模組。</dd></div>
+  </dl>
+  <div class="t pick" id="pick" data-w=".07 .515">
+    <div role="radiogroup" aria-label="換一種石頭"><button role="radio" data-s="1" aria-checked="true">紅磚</button><button role="radio" data-s="2" aria-checked="false">水泥塊</button><button role="radio" data-s="0" aria-checked="false">鵝卵石</button></div>
+    <button id="again">再撿一顆</button>
+  </div>
+  <p class="t v big" data-w=".665 .755">石頭落定，<br>燈便亮起。</p>
+  <p class="t v big" data-w=".79 .915">柱身，<br>是光走的路。</p>
+  <p class="t cap" id="unit" data-w=".80 .915">大號柱體，單位 mm</p>
+  <ul id="dims" aria-label="柱體尺寸，單位毫米"><li data-k="d75">75</li><li data-k="d13">外徑 13</li><li data-k="d15">開口 15</li><li data-k="d35">底部 35</li></ul>
+</section>
+
+<!-- 四、線路 -->
+<section id="wire" style="--len:5.8">
+  <h2 class="t v big foot" data-w=".05 .235">石頭底下，<br>藏著一片夜色。</h2>
+  <p class="t v big mid" data-w=".315 .43">三顆電容，一塊洞洞板，<br>與一條一條親手焊上的導線。</p>
+  <ol id="flow" aria-label="運作原理">
+    <li class="t v"><b>觸碰</b><span>手指碰到石面，銅箔感測到<br>人體電容的變化。</span></li>
+    <li class="t v"><b>傳遞</b><span>觸控模組送出訊號，<br>經電晶體驅動繼電器。</span></li>
+    <li class="t v"><b>接通</b><span>繼電器切換插座電源，<br>電器隨之開啟。</span></li>
+    <li class="t v"><b>回應</b><span>燈絲由微亮轉為全亮，<br>讓人看見「已經開啟」。</span></li>
+  </ol>
+</section>
+
+<!-- 五、光 -->
+<section id="light" style="--len:8.8">
+  <h2 class="t v big" data-w=".12 .215">暖光亮起，<br>是石頭的回應。</h2>
+  <p class="t v big" data-w=".25 .41">沿著柱身往下，<br>流過磚石的紋理。</p>
+  <p class="t v big mid under" data-w=".455 .545">燈絲細如一筆，<br>照亮手邊的夜。</p>
+  <p class="t v big" data-w=".585 .69">海浪讀過的紋理，<br>由手指再讀一遍。</p>
+  <p class="t v big mid" data-w=".892 .985">讓開燈這個每天重複的動作，<br>成為與自然材質接觸的小儀式。</p>
+</section>
+
+<!-- 六、規格 -->
+<section id="spec">
+  <div class="sheet">
+    <h2>規格</h2>
+    <dl>
+      <div><dt>石材按鈕</dt><dd><span class="p">海廢紅磚、</span><span class="p">水泥塊或天然鵝卵石，</span><span class="p">每件獨一無二</span></dd></div>
+      <div><dt>半透明柱</dt><dd><span class="p">3D 列印，</span><span class="p">依石頭厚度客製柱高 2–5 cm</span></dd></div>
+      <div><dt>底座</dt><dd><span class="p">3D 列印半透明底座，</span><span class="p">12.4 × 7.4 × 1.2 cm</span></dd></div>
+      <div><dt>觸控</dt><dd><span class="p">電容式觸控模組 TTP223，</span><span class="p">銅箔電極</span></dd></div>
+      <div><dt>燈光</dt><dd><span class="p">3V 陶瓷 LED 燈絲，</span><span class="p">微亮待命，</span><span class="p">觸碰後全亮</span></dd></div>
+      <div><dt>電源</dt><dd><span class="p">110V 市電，</span><span class="p">直接取自插座，</span><span class="p">不需充電，</span><span class="p">不接變壓器</span></dd></div>
+      <div><dt>連線</dt><dd><span class="p">無。</span><span class="p">不使用微控制器，</span><span class="p">不連網，</span><span class="p">不需手機 App</span></dd></div>
+    </dl>
+    <h2>製作後記</h2>
+    <div class="notes">
+      <p><span class="p">材料處理、</span><span class="p">鑽孔、</span><span class="p">焊接與電子電路，</span><span class="p">都是第一次學習，</span><span class="p">也是第一次實作。</span></p>
+      <p><span class="p">原本想以震動回應觸碰，</span><span class="p">做著做著，</span><span class="p">改成了光。</span><span class="p">回應更直覺，</span><span class="p">結構也更簡單。</span></p>
+      <p><span class="p">原型底座以 PLA 列印，</span><span class="p">耐熱與耐久性較差，</span><span class="p">正式商品將改用 PETG。</span></p>
+      <p><span class="p">電路接 110V 市電。</span><span class="p">正式販售前，</span><span class="p">將先確認是否須經標準檢驗局商品檢驗。</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 七、關燈 -->
+<section id="rest" style="--len:2">
+  <h2 class="t v big" id="bye">夜深了，<br>把燈關上吧。</h2>
+  <button id="stone2" class="stone" aria-pressed="true" aria-label="輕觸石面，關燈"></button>
+  <p class="t" id="cue2">輕觸石面</p>
+  <div id="tail">
+    <p class="t v big" id="night">晚安。</p>
+    <p class="t" id="again2"><a href="#touch" id="back">回到開頭</a></p>
+    <p class="t" id="credit">石材取自花蓮海岸，合法撿拾。</p>
+  </div>
+</section>
+</main>
+
+<button id="switch" aria-pressed="false" aria-label="開燈"><img src="img/pebble.webp" alt="" width="64" height="40"><img src="img/pebble-lit.webp" alt="" width="64" height="40"></button>
+
+<script>if(location.protocol==='file:')document.documentElement.classList.remove('js')</script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
